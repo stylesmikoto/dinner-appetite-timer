@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>夕食おなか予測</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="input-pane" aria-labelledby="app-title">
+        <div class="title-row">
+          <div>
+            <p class="kicker">Dinner Appetite Timer</p>
+            <h1 id="app-title">夕食おなか予測</h1>
+          </div>
+          <button class="icon-button" id="resetButton" type="button" aria-label="入力をリセット" title="入力をリセット">
+            ↺
+          </button>
+        </div>
+
+        <form id="mealForm" class="meal-form">
+          <fieldset class="meal-block">
+            <legend>昼食</legend>
+            <label class="skip-row">
+              <input type="checkbox" id="lunchSkipped" />
+              食べていない
+            </label>
+            <label>
+              時間
+              <input type="time" id="lunchTime" value="12:30" />
+            </label>
+            <div class="food-picker" aria-label="昼食の内容">
+              <button type="button" class="food-toggle" data-food="ごはん">ごはん</button>
+              <button type="button" class="food-toggle" data-food="おにぎり">おにぎり</button>
+              <button type="button" class="food-toggle" data-food="ラーメン">ラーメン</button>
+              <button type="button" class="food-toggle" data-food="カレー">カレー</button>
+              <button type="button" class="food-toggle" data-food="パスタ">パスタ</button>
+              <button type="button" class="food-toggle" data-food="丼もの">丼</button>
+              <button type="button" class="food-toggle" data-food="肉">肉</button>
+              <button type="button" class="food-toggle" data-food="魚">魚</button>
+              <button type="button" class="food-toggle" data-food="野菜">野菜</button>
+              <button type="button" class="food-toggle" data-food="揚げ物">揚げ物</button>
+            </div>
+            <label>
+              その他
+              <textarea id="lunchText" rows="2" placeholder="選択肢にないものだけ入力"></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset class="meal-block">
+            <legend>間食</legend>
+            <label class="skip-row">
+              <input type="checkbox" id="snackSkipped" />
+              食べていない
+            </label>
+            <label>
+              時間
+              <input type="time" id="snackTime" value="15:30" />
+            </label>
+            <div class="food-picker" aria-label="間食の内容">
+              <button type="button" class="food-toggle" data-food="スイーツ">スイーツ</button>
+              <button type="button" class="food-toggle" data-food="しょっぱい菓子">しょっぱい菓子</button>
+              <button type="button" class="food-toggle" data-food="果物">果物</button>
+              <button type="button" class="food-toggle" data-food="乳製品">乳製品</button>
+              <button type="button" class="food-toggle" data-food="甘い飲み物">甘い飲み物</button>
+              <button type="button" class="food-toggle" data-food="軽食">軽食</button>
+              <button type="button" class="food-toggle" data-food="ナッツ">ナッツ</button>
+              <button type="button" class="food-toggle" data-food="プロテイン">プロテイン</button>
+            </div>
+            <label>
+              その他
+              <textarea id="snackText" rows="2" placeholder="選択肢にないものだけ入力"></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset class="activity-block">
+            <legend>日中の活動量</legend>
+            <label class="range-label">
+              <span>歩数</span>
+              <output id="stepsValue">6,000歩</output>
+              <input type="range" id="stepsInput" min="0" max="20000" step="500" value="6000" />
+            </label>
+            <label class="range-label">
+              <span>運動時間</span>
+              <output id="exerciseValue">20分</output>
+              <input type="range" id="exerciseInput" min="0" max="180" step="5" value="20" />
+            </label>
+            <label class="range-label">
+              <span>座りっぱなし度</span>
+              <output id="sittingValue">普通</output>
+              <input type="range" id="sittingInput" min="0" max="2" step="1" value="1" />
+            </label>
+          </fieldset>
+
+          <div class="controls">
+            <label>
+              普段の空腹感
+              <select id="appetiteLevel">
+                <option value="slow">空きにくい</option>
+                <option value="normal" selected>普通</option>
+                <option value="fast">空きやすい</option>
+              </select>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="result-pane" aria-live="polite">
+        <div class="result-time">
+          <span class="label">おなかが空きそうな時間</span>
+          <strong id="predictionTime">--:--</strong>
+          <span id="confidenceText" class="confidence">入力すると予測します</span>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+
+        <div class="detail-grid">
+          <article>
+            <span>満腹の残り</span>
+            <strong id="fullnessScore">--</strong>
+          </article>
+          <article>
+            <span>夕食までの余裕</span>
+            <strong id="dinnerHint">--</strong>
+          </article>
+        </div>
+
+        <div class="notes">
+          <h2>予測メモ</h2>
+          <ul id="reasonList"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
